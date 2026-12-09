@@ -1,10 +1,10 @@
 version: v0.7 Pass B2
 project:
   name: Convex geometry of empty and underfilled windows in an ideal Fermi gas
-  description: Fixed full-dimensional compact convex spatial and momentum bodies determine the hard-hole
-    rate and the subtypical exact-count and lower-tail rates of the stated determinantal gas. The formalization
-    relates these rates to Cartesian-power hard-hole actions, negative-field pressure, and strict depletion
-    comparisons at a common quota.
+  description: Fixed full-dimensional compact convex spatial and momentum bodies determine the hard-hole rate and
+    the subtypical exact-count and lower-tail rates of the stated determinantal gas. The formalization relates these
+    rates to Cartesian-power hard-hole actions, negative-field pressure, and strict depletion comparisons at a common
+    quota.
   authors:
   - name: Mark Gladden
   responsible_maintainers:
@@ -26,11 +26,41 @@ sources:
   id: sha256:890e8e1da4b3df5e9656a449d12cc3bccb981816d8ef4d844e9c1aedbcb99486
   location: C181 Broad v0.7 Pass B2, Theorems 1–3 and Corollary 3; printed pp. 2–4.
   relationship: formalizes
+  note: States and proves the fixed-body Theorems 1–3 and both strict-depletion comparisons in Corollary 3; the
+    rectangle and positive-field packages are outside this selection.
+- type: paper
+  title: Hole probability for noninteracting fermions in a d-dimensional trap
+  authors:
+  - name: G. Gouraud
+  - name: P. Le Doussal
+  - name: G. Schehr
+  id: https://doi.org/10.1209/0295-5075/ac4aca
+  relationship: background
+  note: Prior isotropic free-fermion hole asymptotics provide context for the fixed spatial and momentum convex-body
+    hard-hole law.
+- type: paper
+  title: The sine process under the influence of a varying potential
+  authors:
+  - name: T. Bothner
+  - name: P. Deift
+  - name: A. Its
+  - name: I. Krasovsky
+  id: https://doi.org/10.1063/1.5050394
+  relationship: background
+  note: One-dimensional varying-field sine-process asymptotics underlie the pressure and local-depletion comparison
+    discussed in the manuscript.
+- type: paper
+  title: The Brunn–Minkowski inequality
+  authors:
+  - name: R. J. Gardner
+  id: https://doi.org/10.1090/S0273-0979-02-00941-2
+  relationship: background
+  note: Classical convex-geometric volume inequalities provide background for the submitted roof and pressure inequalities
+    and their equality cases.
 status:
-  scope: The fixed-body hard-hole law and shape comparison, confinement profile and subtypical count limits,
-    negative-field pressure inequalities and scaling, and both strict-depletion branches. Count limits
-    retain the stated determinantal laws and quota limits. The separate rectangle experiment is outside
-    the selected scope.
+  scope: The fixed-body hard-hole law and shape comparison, confinement profile and subtypical count limits, negative-field
+    pressure inequalities and scaling, and both strict-depletion branches. Count limits retain the stated determinantal
+    laws and quota limits. The separate rectangle experiment is outside the selected scope.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -66,32 +96,30 @@ automation:
   methods:
   - method: agent
     framework: AbPh research workflow
-    notes: The manuscript's Research process and AI contribution statement, printed p. 7, records substantive
-      generative AI work on problem formulation, mathematical derivations, proof drafts, numerical code,
-      literature comparison, internal criticism, selected Lean formalization, and writing. Mark Gladden
-      conceived and directed the research, developed controls, and supervised the scientific and manuscript
-      work.
+    notes: The manuscript's Research process and AI contribution statement, printed p. 7, records substantive generative
+      AI work on problem formulation, mathematical derivations, proof drafts, numerical code, literature comparison,
+      internal criticism, selected Lean formalization, and writing. Mark Gladden conceived and directed the research,
+      developed controls, and supervised the scientific and manuscript work.
   - method: agent
     framework: DOT and OpenAI Codex in the AbPh Lean workflow
-    notes: Recovered and checked the fixed-body Lean libraries, prepared the typed endpoints, and validated
-      the common-model Comparator port.
+    notes: Recovered and checked the fixed-body Lean libraries, prepared the typed endpoints, and validated the
+      common-model Comparator port.
 fidelity:
-  divergences: The paper's Section 9 discusses earlier scoped rectangle Lean evidence. This later proof
-    package covers the fixed-body selection. The ordinary determinantal laws remain hypotheses where the
-    observed events enter. The formal statements keep the original absolute quota convention, allow quota
-    density zero in both Corollary 3 branches, and retain the symmetry and translated-ball exceptions.
-    The separate rectangle regime and positive counting field are outside this package.
+  divergences: The paper's Section 9 discusses earlier scoped rectangle Lean evidence. This later proof package
+    covers the fixed-body selection. The ordinary determinantal laws remain hypotheses where the observed events
+    enter. The formal statements keep the original absolute quota convention, allow quota density zero in both Corollary
+    3 branches, and retain the symmetry and translated-ball exceptions. The separate rectangle regime and positive
+    counting field are outside this package.
 review:
   status: Mechanical verification and internal source-fidelity readback
-  notes: The manuscript's p. 7 disclosure distinguishes internal AI review and verification from independent
-    human peer review.
-acknowledgements: The Lean and Mathlib communities, and Jonathan Ho and Moritz Doll for the source components
-  credited in PORT.md.
+  notes: The manuscript's p. 7 disclosure distinguishes internal AI review and verification from independent human
+    peer review.
+acknowledgements: The Lean and Mathlib communities, and Jonathan Ho and Moritz Doll for the source components credited
+  in PORT.md.
 related_formalizations:
 - id: https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f
   relationship: builds-on
-  note: Three attributed files adapt the upstream Prékopa–Leindler and Brunn–Minkowski formalization to
-    Lean 4.36.0.
+  note: Three attributed files adapt the upstream Prékopa–Leindler and Brunn–Minkowski formalization to Lean 4.36.0.
 - id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Fourier/Convolution.lean
   relationship: builds-on
   note: The attributed physical autocorrelation module adapts the indicated classical convolution source.
