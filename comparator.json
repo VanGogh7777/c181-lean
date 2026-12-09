@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C181Broader.fixed_body_hard_hole_and_strict_shape",
+    "C181Broader.eq16_actual_original_theorem2",
+    "C181Broader.eq14_canonical_profile_unique_for_any_caps",
+    "C181Broader.eq21_actual_native_pressure_bm",
+    "C181Broader.eq21_actual_native_spatial_pressure_bm",
+    "C181Broader.eq22_actual_canonical_pressure_scale",
+    "C181Broader.cor3_actual_observed_symmetral_strict",
+    "C181Broader.cor3_actual_spherical_sea_width_ball_observed"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

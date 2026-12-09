@@ -1,0 +1,132 @@
+version: v0.7 Pass B2
+project:
+  name: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+  description: Fixed full-dimensional compact convex spatial and momentum bodies determine the hard-hole
+    rate and the subtypical exact-count and lower-tail rates of the stated determinantal gas. The formalization
+    relates these rates to Cartesian-power hard-hole actions, negative-field pressure, and strict depletion
+    comparisons at a common quota.
+  authors:
+  - name: Mark Gladden
+  responsible_maintainers:
+  - name: Mark Gladden
+    github: VanGogh7777
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.PR
+  - math.MG
+  msc2020:
+  - 60G55
+  - 52A39
+sources:
+- type: paper
+  title: Convex geometry of empty and underfilled windows in an ideal Fermi gas
+  authors:
+  - name: Mark Gladden
+  id: sha256:890e8e1da4b3df5e9656a449d12cc3bccb981816d8ef4d844e9c1aedbcb99486
+  location: C181 Broad v0.7 Pass B2, Theorems 1–3 and Corollary 3; printed pp. 2–4.
+  relationship: formalizes
+status:
+  scope: The fixed-body hard-hole law and shape comparison, confinement profile and subtypical count limits,
+    negative-field pressure inequalities and scaling, and both strict-depletion branches. Count limits
+    retain the stated determinantal laws and quota limits. The separate rectangle experiment is outside
+    the selected scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: C181Broader.fixed_body_hard_hole_and_strict_shape
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.eq16_actual_original_theorem2
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.eq14_canonical_profile_unique_for_any_caps
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.eq21_actual_native_pressure_bm
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.eq21_actual_native_spatial_pressure_bm
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.eq22_actual_canonical_pressure_scale
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.cor3_actual_observed_symmetral_strict
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.cor3_actual_spherical_sea_width_ball_observed
+    file: src/Solution.lean
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    framework: AbPh research workflow
+    notes: The manuscript's Research process and AI contribution statement, printed p. 7, records substantive
+      generative AI work on problem formulation, mathematical derivations, proof drafts, numerical code,
+      literature comparison, internal criticism, selected Lean formalization, and writing. Mark Gladden
+      conceived and directed the research, developed controls, and supervised the scientific and manuscript
+      work.
+  - method: agent
+    framework: DOT and OpenAI Codex in the AbPh Lean workflow
+    notes: Recovered and checked the fixed-body Lean libraries, prepared the typed endpoints, and validated
+      the common-model Comparator port.
+fidelity:
+  divergences: The paper's Section 9 discusses earlier scoped rectangle Lean evidence. This later proof
+    package covers the fixed-body selection. The ordinary determinantal laws remain hypotheses where the
+    observed events enter. The formal statements keep the original absolute quota convention, allow quota
+    density zero in both Corollary 3 branches, and retain the symmetry and translated-ball exceptions.
+    The separate rectangle regime and positive counting field are outside this package.
+review:
+  status: Mechanical verification and internal source-fidelity readback
+  notes: The manuscript's p. 7 disclosure distinguishes internal AI review and verification from independent
+    human peer review.
+acknowledgements: The Lean and Mathlib communities, and Jonathan Ho and Moritz Doll for the source components
+  credited in PORT.md.
+related_formalizations:
+- id: https://github.com/hojonathanho/isoperimetric/tree/29768f8beeaf17295cdf3853d37da35d7e2b0a5f
+  relationship: builds-on
+  note: Three attributed files adapt the upstream Prékopa–Leindler and Brunn–Minkowski formalization to
+    Lean 4.36.0.
+- id: https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Fourier/Convolution.lean
+  relationship: builds-on
+  note: The attributed physical autocorrelation module adapts the indicated classical convolution source.
+alignment:
+  namespace: C181Broader
+  statements:
+  - source: Theorem 1, pp. 2–3, fixed-body hard-hole and strict shape
+    lean: C181Broader.fixed_body_hard_hole_and_strict_shape
+    module: Solution
+    status: proved
+  - source: Theorem 2, Eqs. (13)–(19), profile, Cartesian powers and local depletion
+    lean: C181Broader.eq16_actual_original_theorem2
+    module: Solution
+    status: proved
+  - source: Theorem 2, Eq. (14), uniqueness of the canonical profile across admissible caps
+    lean: C181Broader.eq14_canonical_profile_unique_for_any_caps
+    module: Solution
+    status: proved
+  - source: Theorem 3, Eq. (21), frequency placement and strictness
+    lean: C181Broader.eq21_actual_native_pressure_bm
+    module: Solution
+    status: proved
+  - source: Theorem 3, Eq. (21), spatial placement and strictness
+    lean: C181Broader.eq21_actual_native_spatial_pressure_bm
+    module: Solution
+    status: proved
+  - source: Theorem 3, Eq. (22), both scaling placements
+    lean: C181Broader.eq22_actual_canonical_pressure_scale
+    module: Solution
+    status: proved
+  - source: Corollary 3, Eq. (24), strict reflection-symmetral comparison
+    lean: C181Broader.cor3_actual_observed_symmetral_strict
+    module: Solution
+    status: proved
+  - source: Corollary 3, spherical-sea paragraph, width-ball comparison
+    lean: C181Broader.cor3_actual_spherical_sea_width_ball_observed
+    module: Solution
+    status: proved
