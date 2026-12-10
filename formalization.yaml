@@ -1,10 +1,11 @@
 version: v0.7 Pass B2
 project:
   name: Convex geometry of empty and underfilled windows in an ideal Fermi gas
-  description: Fixed full-dimensional compact convex spatial and momentum bodies determine the hard-hole rate and
-    the subtypical exact-count and lower-tail rates of the stated determinantal gas. The formalization relates these
-    rates to Cartesian-power hard-hole actions, negative-field pressure, and strict depletion comparisons at a common
-    quota.
+  description: This formalization gives fixed-body hard-hole rates and strict depletion comparisons for an ideal
+    Fermi gas. With ordered determinantal count laws and almost-everywhere measurable counts, the selected
+    confinement-profile theorem proves profile existence and convergence, convergence of Cartesian-power Fredholm hard-hole costs
+    to its moments, and the subtypical count limits. The deterministic negative-field Fredholm pressure converges
+    under the geometric hypotheses and gives the pressure in both shape inequalities and scaling.
   authors:
   - name: Mark Gladden
   responsible_maintainers:
@@ -58,9 +59,12 @@ sources:
   note: Classical convex-geometric volume inequalities provide background for the submitted roof and pressure inequalities
     and their equality cases.
 status:
-  scope: The fixed-body hard-hole law and shape comparison, confinement profile and subtypical count limits, negative-field
-    pressure inequalities and scaling, and both strict-depletion branches. Count limits retain the stated determinantal
-    laws and quota limits. The separate rectangle experiment is outside the selected scope.
+  scope: The fixed-body hard-hole law and shape comparison, confinement profile and subtypical count limits,
+    negative-field pressure inequalities and scaling, and both strict-depletion branches. The entire selected
+    Theorem 2 conclusion assumes ordered determinantal count laws and almost-everywhere measurable counts
+    at each real radius R ≥ 1. These premises apply to the existence and convergence of the profile and its moment identities.
+    The same profile identifies the observed negative-field limit with the pressure used in the shape and scaling
+    laws. The separate deterministic pressure theorem uses the geometric hypotheses alone.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -71,10 +75,13 @@ status:
   - declaration: C181Broader.fixed_body_hard_hole_and_strict_shape
     file: src/Solution.lean
     comparator_config: comparator.json
-  - declaration: C181Broader.eq16_actual_original_theorem2
+  - declaration: C181Broader.eq16_actual_original_theorem2_with_limits
     file: src/Solution.lean
     comparator_config: comparator.json
   - declaration: C181Broader.eq14_canonical_profile_unique_for_any_caps
+    file: src/Solution.lean
+    comparator_config: comparator.json
+  - declaration: C181Broader.cor3_actual_pressure_and_depletion_dual
     file: src/Solution.lean
     comparator_config: comparator.json
   - declaration: C181Broader.eq21_actual_native_pressure_bm
@@ -106,10 +113,12 @@ automation:
       common-model Comparator port.
 fidelity:
   divergences: The paper's Section 9 discusses earlier scoped rectangle Lean evidence. This later proof package
-    covers the fixed-body selection. The ordinary determinantal laws remain hypotheses where the observed events
-    enter. The formal statements keep the original absolute quota convention, allow quota density zero in both Corollary
-    3 branches, and retain the symmetry and translated-ball exceptions. The separate rectangle regime and positive
-    counting field are outside this package.
+    covers the fixed-body selection. The selected Theorem 2 assumes ordered determinantal laws and almost-everywhere measurable counts
+    for its full conclusion, including the profile, its convergence, and its moment identities.
+    The separate selected C181Broader.cor3_actual_pressure_and_depletion_dual constructs a profile and proves
+    the deterministic pressure limit and its profile identification from the geometric hypotheses. The formal statements
+    keep the original absolute quota convention, allow quota density zero in both Corollary 3 branches, and retain the
+    symmetry and translated-ball exceptions. The separate rectangle regime and positive counting field are outside this package.
 review:
   status: Mechanical verification and internal source-fidelity readback
   notes: The manuscript's p. 7 disclosure distinguishes internal AI review and verification from independent human
@@ -130,12 +139,16 @@ alignment:
     lean: C181Broader.fixed_body_hard_hole_and_strict_shape
     module: Solution
     status: proved
-  - source: Theorem 2, Eqs. (13)–(19), profile, Cartesian powers and local depletion
-    lean: C181Broader.eq16_actual_original_theorem2
+  - source: Theorem 2, Eqs. (13)–(19), profile, Cartesian-power Fredholm limits and local depletion
+    lean: C181Broader.eq16_actual_original_theorem2_with_limits
     module: Solution
     status: proved
   - source: Theorem 2, Eq. (14), uniqueness of the canonical profile across admissible caps
     lean: C181Broader.eq14_canonical_profile_unique_for_any_caps
+    module: Solution
+    status: proved
+  - source: Theorem 2, Eq. (16), deterministic pressure convergence and profile identification for Theorem 3
+    lean: C181Broader.cor3_actual_pressure_and_depletion_dual
     module: Solution
     status: proved
   - source: Theorem 3, Eq. (21), frequency placement and strictness

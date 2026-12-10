@@ -3,8 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "C181Broader.fixed_body_hard_hole_and_strict_shape",
-    "C181Broader.eq16_actual_original_theorem2",
+    "C181Broader.eq16_actual_original_theorem2_with_limits",
     "C181Broader.eq14_canonical_profile_unique_for_any_caps",
+    "C181Broader.cor3_actual_pressure_and_depletion_dual",
     "C181Broader.eq21_actual_native_pressure_bm",
     "C181Broader.eq21_actual_native_spatial_pressure_bm",
     "C181Broader.eq22_actual_canonical_pressure_scale",
