@@ -457,7 +457,11 @@ namespace C181Broader
 
 /-! ## Actual all-real-radius profile, exact counts and lower tails -/
 
-theorem eq16_actual_original_theorem2 {d : ℕ} (hd : 0 < d)
+/-- The selected fixed-body Theorem 2 assumes count measurability and the ordered
+determinantal law at every real radius R ≥ 1 for the whole conclusion. The same
+profile gives the actual Cartesian-power hard-hole limits and identifies the
+observed negative-field limit with the pressure in the shape and scaling laws. -/
+theorem eq16_actual_original_theorem2_with_limits {d : ℕ} (hd : 0 < d)
     (A F : Set (PhysicalSpace d)) (ha : IsCompact A) (hf : IsCompact F)
     (ca : Convex ℝ A) (cf : Convex ℝ F)
     (ia : (interior A).Nonempty) (ifreq : (interior F).Nonempty)
@@ -473,9 +477,11 @@ theorem eq16_actual_original_theorem2 {d : ℕ} (hd : 0 < d)
       Antitone h ∧ (∀ t, h t ∈ Icc (0:ℝ) (2*ν)) ∧ (∀ t, C ≤ t → h t = 0) ∧
       (∀ t, ContinuousWithinAt h (Ici t) t) ∧ h 0 = ν ∧
       (∀ n : ℕ,
-        (∫ t in Ioi (0:ℝ), (h t)^(n+1)) = limUnder atTop (fun R : ℝ =>
+        let hard (R : ℝ) :=
           -Real.log (eq10AngularSeries (eq14NativePowerBody F n) (R • eq14NativePowerBody A n) 0) /
-            R^(eq14NativePowerDim d n+1))) ∧
+            R ^ (eq14NativePowerDim d n + 1)
+        let moment := ∫ t in Ioi (0 : ℝ), (h t) ^ (n + 1)
+        moment = limUnder atTop hard ∧ Tendsto hard atTop (𝓝 moment)) ∧
       (∀ t : ℝ, 0 < t → ContinuousAt h t → Tendsto (fun R : ℝ => g R t) atTop (𝓝 (h t))) ∧
       (∀ p : ℝ, 0 < p → Tendsto (fun R : ℝ => ∫ t in Ioi (0:ℝ), |g R t-h t|^p) atTop (𝓝 0)) ∧
       (∀ (k : ℝ → ℕ) {x : ℝ}, 0 ≤ x → x < ν →
@@ -484,8 +490,10 @@ theorem eq16_actual_original_theorem2 {d : ℕ} (hd : 0 < d)
           (𝓝 (eq15NativeDepletionRate h x)) ∧
         Tendsto (fun R : ℝ => -Real.log ((ρ R).real (Iic (k R)))/R^(d+1)) atTop
           (𝓝 (eq15NativeDepletionRate h x))) ∧
-      (∀ u ≥ 0, Tendsto (fun R : ℝ => -Real.log (∫ n : ℕ, Real.exp (-u*R*(n:ℝ)) ∂ρ R) /
-        R^(d+1)) atTop (𝓝 (eq16NativeNegativePressure h u))) ∧
+      (∀ u ≥ 0,
+        Tendsto (fun R : ℝ => -Real.log (∫ n : ℕ, Real.exp (-u * R * (n : ℝ)) ∂ρ R) /
+          R ^ (d + 1)) atTop (𝓝 (eq16NativeNegativePressure h u)) ∧
+        cor3ActualPressure A F u = eq16NativeNegativePressure h u) ∧
       (∀ x ≥ 0, IsLUB ((fun u : ℝ => eq16NativeNegativePressure h u-u*x) '' Ici 0)
         (eq15NativeDepletionRate h x)) ∧
       ContinuousOn (eq15NativeDepletionRate h) (Ici 0) ∧
@@ -516,6 +524,32 @@ open scoped ENNReal InnerProductSpace Pointwise Topology
 namespace C181Broader
 
 /-! ## The printed negative-pressure shape laws and both common-quota comparisons -/
+
+/-- For compact convex spatial and momentum bodies with interior, the actual
+deterministic angular Fredholm pressure converges to the pressure used in the shape
+and scaling laws. One profile identifies all nonnegative field magnitudes. This
+statement uses only the geometric premises. -/
+theorem cor3_actual_pressure_and_depletion_dual {d : ℕ} (hd : 0 < d)
+    (A F : Set (PhysicalSpace d)) (hA : IsCompact A) (hF : IsCompact F)
+    (cA : Convex ℝ A) (cF : Convex ℝ F)
+    (iA : (interior A).Nonempty) (iF : (interior F).Nonempty) :
+    let ν := volume.real A * volume.real F / (2*Real.pi)^d
+    ∃ (g : ℝ → ℝ → ℝ) (h : ℝ → ℝ) (C : ℝ),
+      0 < C ∧
+      (∀ R, 1 ≤ R → IsEq14NativeFiniteProfileAt A F hA hF R (g R)) ∧
+      Antitone h ∧ (∀ t, 0 ≤ h t ∧ h t ≤ 2*ν) ∧ (∀ t, C ≤ t → h t = 0) ∧
+      (∀ t, ContinuousWithinAt h (Ici t) t) ∧ h 0 = ν ∧
+      Tendsto (fun R : ℝ ↦ ∫ t in Ioi (0:ℝ), |g R t-h t|) atTop (𝓝 0) ∧
+      (∀ u ≥ 0, Tendsto (fun R : ℝ ↦ -Real.log
+        (eq10AngularSeries F (R • A) (Real.exp (-u*R)))/R^(d+1))
+          atTop (𝓝 (cor3ActualPressure A F u)) ∧
+        cor3ActualPressure A F u = eq16NativeNegativePressure h u) ∧
+      (∀ u > 0, 0 < cor3ActualPressure A F u) ∧
+      (∀ x ≥ 0, IsLUB ((fun u ↦ cor3ActualPressure A F u-u*x) '' Ici 0)
+        (eq15NativeDepletionRate h x)) ∧
+      (∀ x ≥ 0, ∃ u ∈ Icc 0 C,
+        eq15NativeDepletionRate h x = cor3ActualPressure A F u-u*x) := by
+  sorry
 
 theorem eq21_actual_native_pressure_bm {d : ℕ} (hd : 0 < d)
     (A F G : Set (PhysicalSpace d)) (hA : IsCompact A) (cA : Convex ℝ A)
